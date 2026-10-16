@@ -51,32 +51,6 @@ const TITLE_TYPE_TOKEN_MAP: Record<string, string> = {
 };
 
 export const PROPERTY_DETAILS: Record<string, PropertyDetailsData> = {
-  'greenview-court-2': {
-    slug: 'greenview-court-2',
-    title: 'Greenview Court 2',
-    location: 'Asaba, Delta State',
-    tagline: 'Prime demarcated estate layout with instant plot allocation in Asaba.',
-    heroImage: '/frames-for-your-heart-mR1CIDduGLc-unsplash.jpg',
-    images: ['/frames-for-your-heart-mR1CIDduGLc-unsplash.jpg', '/pexels-davidmcbee-1546168.jpg'],
-    price: '₦3,500,000',
-    titleType: 'Registered Survey & Deed of Assignment',
-    plotSize: '464 Square Metres (SQM)',
-    propertyType: 'Residential and Commercial',
-    paymentPlan: 'Flexible payment plans up to 12 months',
-    siteMapUrl: '/map/greenview-court-2',
-    description: [
-      'Welcome to Greenview Court 2, a strategically situated estate in Asaba, Delta State offering high-yield residential and commercial plots.',
-      'Explore the interactive digital satellite layout directly online to choose your preferred plot number and reserve with instant allocation.',
-      'All plots come with clear registered title documentation, perimeter boundary demarcations, and excellent road network connectivity.',
-    ],
-    amenities: [
-      'Interactive Digital Site Map',
-      'Perimeter Fencing & Beacons',
-      'Good Internal Road Network',
-      'Instant Plot Allocation',
-      'Drainage & Security Gatehouse',
-    ],
-  },
   // Added slugs for cards in listings
   'lavender-courts': {
     slug: 'lavender-courts',
