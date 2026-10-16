@@ -12,16 +12,18 @@ type Property = {
   priceLabel: string;
   tag: string;
   slug: string;
+  image?: string;
 };
 
 const PROPERTIES: Property[] = [
   {
-    title: 'Lavender Courts',
+    title: 'Lavender Crest',
     description:
-      'Lavender Courts Awka – where luxury meets affordability in one of Anambra\'s most promising locations. Located at Ndiukwuenu, Awka.',
-    priceLabel: 'SELLING AT ₦12M',
-    tag: 'NEW ESTATE',
-    slug: 'lavender-courts',
+      "It's time to build what you deserve at Lavender Crest, situated at Iselle Ukwu Odo quarters, Ukunzu, Delta State. Available now at exclusive pre-launch pricing.",
+    priceLabel: 'PRE-LAUNCH ₦1.7M',
+    tag: 'PRE-LAUNCH',
+    slug: 'lavender-crest',
+    image: '/ESTATE FLYERS AND SUBFORMS/Lavender Crest.jpeg',
   },
   {
     title: 'Aku Ruo Uno',
@@ -35,9 +37,10 @@ const PROPERTIES: Property[] = [
     title: 'Lavender Park',
     description:
       'Welcome to Lavender Park Estate, a prime residential land development located in Obulu Okiti, Asaba, Delta State. Build your future in a prime destination that combines strategic location, modern infrastructure, and excellent growth potential.',
-    priceLabel: 'STARTING AT ₦1.5M',
+    priceLabel: 'SELLING AT ₦4.5M',
     tag: 'SELLING FAST',
     slug: 'lavender-park-estate',
+    image: '/ESTATE FLYERS AND SUBFORMS/Lavender Park new.jpeg',
   },
 ];
 
@@ -91,7 +94,7 @@ export default function FeaturedListings() {
                 >
                   {/* Flyer image – object-contain when expanded to reveal full flyer */}
                   <Image
-                    src={PROPERTY_DETAILS[p.slug]?.heroImage ?? '/pexels-davidmcbee-1546168.jpg'}
+                    src={p.image ?? PROPERTY_DETAILS[p.slug]?.heroImage ?? '/pexels-davidmcbee-1546168.jpg'}
                     alt={p.title}
                     fill
                     loading={idx === 0 ? 'eager' : 'lazy'}

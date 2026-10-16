@@ -8,6 +8,7 @@ import { getPropertyBySlug, PROPERTY_DETAILS } from '@/data/propertyData';
 import PropertyDetails from '@/components/PropertyDetails';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -138,9 +139,22 @@ export default function PropertyDetailsClient({ params }: PageProps) {
             <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 font-heading">{property.title}</h1>
             <p className="text-lg md:text-xl text-gray-200 mb-2">{property.location}</p>
             {property.tagline && <p className="text-gray-200 max-w-2xl mb-6">{property.tagline}</p>}
-            <button onClick={handleScrollToInquiry} className="px-8 py-4 bg-primary text-white font-semibold">
-              Book an Inspection
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <button onClick={handleScrollToInquiry} className="px-8 py-4 bg-primary text-white font-semibold rounded hover:opacity-90 transition">
+                Book an Inspection
+              </button>
+              {property.siteMapUrl && (
+                <Link
+                  href={property.siteMapUrl}
+                  className="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition rounded flex items-center gap-2.5 shadow-xl shadow-emerald-950/40"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                  </svg>
+                  <span>Explore Digital Site Map</span>
+                </Link>
+              )}
+            </div>
           </motion.div>
         </div>
       </header>
@@ -195,6 +209,17 @@ export default function PropertyDetailsClient({ params }: PageProps) {
                   >
                     Download Flyer Image
                   </a>
+                  {property.siteMapUrl && (
+                    <a
+                      href={property.siteMapUrl}
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-center transition rounded-xl shadow-lg shadow-emerald-900/30 text-sm"
+                    >
+                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                      </svg>
+                      <span>Explore Interactive Digital Layout</span>
+                    </a>
+                  )}
                   {property.subscriptionFormUrl && (
                     <a
                       href={property.subscriptionFormUrl}
@@ -328,6 +353,67 @@ export default function PropertyDetailsClient({ params }: PageProps) {
           </motion.div>
         </div>
       </section>
+
+      {/* Interactive Digital Sytemap Banner / Section */}
+      {property.siteMapUrl && (
+        <section className="py-12 bg-white">
+          <div className="max-w-7xl mx-auto px-8 sm:px-16 lg:px-24">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6 }}
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 border border-emerald-500/30 p-8 sm:p-12 shadow-2xl text-white"
+            >
+              <div className="relative z-10 max-w-2xl">
+                <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 uppercase tracking-wider mb-4">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Live Digital Layout
+                </span>
+                <h2 className="text-3xl md:text-5xl font-extrabold text-white font-heading tracking-tight mb-4">
+                  Interactive Satellite Site Map
+                </h2>
+                <p className="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+                  View and inspect the complete demarcated estate layout overlaid in real-time on high-resolution Google Earth satellite imagery. Filter available plots, check dimensions, and reserve your parcel instantly.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-xs font-medium text-slate-300">
+                  <div className="flex items-center gap-2.5 bg-slate-800/60 backdrop-blur-sm p-3 rounded-xl border border-slate-700/60">
+                    <span className="text-base">🛰️</span>
+                    <span>Google Earth Imagery</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 bg-slate-800/60 backdrop-blur-sm p-3 rounded-xl border border-slate-700/60">
+                    <span className="text-base">🟢</span>
+                    <span>Live Plot Availability</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 bg-slate-800/60 backdrop-blur-sm p-3 rounded-xl border border-slate-700/60">
+                    <span className="text-base">📱</span>
+                    <span>WhatsApp Reservation</span>
+                  </div>
+                </div>
+
+                <Link
+                  href={property.siteMapUrl}
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl transition duration-300 shadow-xl shadow-emerald-500/20 text-base group"
+                >
+                  <span>Launch Interactive Site Map</span>
+                  <svg
+                    className="w-5 h-5 transition-transform group-hover:translate-x-1"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </Link>
+              </div>
+
+              {/* Decorative background glow */}
+              <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* Features & Amenities */}
       <section className="py-16 bg-[#F8F8F8]">
