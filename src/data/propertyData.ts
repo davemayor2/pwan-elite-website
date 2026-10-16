@@ -352,7 +352,7 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetailsData> = {
     title: 'Obi-Eze Estate',
     location: 'Umueze Ibusa, Asaba',
     tagline: 'Premium buy and build estate with immediate allocation on initial deposit.',
-    heroImage: `${FLYERS}/Obi Eze new.webp`,
+    heroImage: `${FLYERS}/Obi-Eze-new.webp`,
     images: [`${FLYERS}/Obi Eze new.jpeg`, `${FLYERS}/ELITE CITY.jpeg`, '/pexels-davidmcbee-1546168.jpg'],
     price: '₦15,000,000',
     titleType: 'Freehold',
