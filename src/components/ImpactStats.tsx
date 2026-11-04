@@ -95,8 +95,8 @@ export default function ImpactStats() {
   const sectionRef = useRef<HTMLElement>(null);
 
   const stats: StatData[] = [
-    { value: '500+', labelTop: 'Plots', labelBottom: 'Sold', ...parseStatValue('500+') },
-    { value: '3,000+', labelTop: 'Satisfied', labelBottom: 'Clients', ...parseStatValue('3,000+') },
+    { value: '5000+', labelTop: 'Plots', labelBottom: 'Sold', ...parseStatValue('500+') },
+    { value: '3,00+', labelTop: 'Satisfied', labelBottom: 'Clients', ...parseStatValue('3,000+') },
     { value: '16+', labelTop: 'Awards', labelBottom: 'Received', ...parseStatValue('16+') },
     { value: '5+', labelTop: 'States', labelBottom: 'Covered', ...parseStatValue('5+') },
   ];
