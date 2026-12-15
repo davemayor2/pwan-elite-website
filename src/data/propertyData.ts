@@ -100,6 +100,8 @@ export const PROPERTY_DETAILS: Record<string, PropertyDetailsData> = {
       'Electricity Infrastructure',
       'Instant Allocation on Completion',
     ],
+    subscriptionFormUrl: `${FLYERS}/LAVENDER CREST SUB FORM 2026.pdf`,
+    videos: ['/ELITE HUB VIDEOS/LAVENDER CREST VID 1.mp4', '/ELITE HUB VIDEOS/LAVENDER CREST VID 2.mp4'],
   },
 
   'lavender-garden-estate': {
